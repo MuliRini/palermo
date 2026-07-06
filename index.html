@@ -3,19 +3,20 @@
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rinora in Palermo ❤️</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--cream:#fff7ec;--card:rgba(255,255,255,.78);--ink:#2f221d;--muted:#7a6055;--terra:#c66a43;--terra2:#9f452c;--sea:#378f9b;--shadow:0 22px 60px rgba(101,54,34,.16)}
+:root{--card:rgba(255,255,255,.80);--ink:#2f221d;--muted:#7a6055;--terra:#c66a43;--terra2:#9f452c;--shadow:0 22px 60px rgba(101,54,34,.16)}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:radial-gradient(circle at 10% 4%,rgba(255,229,176,.9),transparent 28%),radial-gradient(circle at 88% 10%,rgba(126,207,213,.58),transparent 28%),linear-gradient(135deg,#fff7ec,#ffd9c4);min-height:100vh}
-.app{width:min(1120px,94vw);margin:auto}.hero{min-height:92vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:36px 0 24px}
+.app{width:min(1120px,94vw);margin:auto}.hero{min-height:88vh;display:grid;place-items:center;text-align:center;position:relative;overflow:hidden;padding:36px 0 24px}
 .blob{position:absolute;border-radius:50%;opacity:.55;animation:float 7s ease-in-out infinite}.b1{width:170px;height:170px;background:#ffe084;left:-40px;top:90px}.b2{width:220px;height:220px;background:#8bd1d9;right:-70px;top:140px;animation-delay:1s}.b3{width:150px;height:150px;background:#f5a48f;right:18%;bottom:80px;animation-delay:2s}@keyframes float{50%{transform:translateY(-18px) rotate(8deg)}}
 .hero-card{position:relative;z-index:2;width:min(820px,100%);background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(18px);border-radius:40px;padding:34px 22px;box-shadow:var(--shadow)}
 .tag{display:inline-flex;gap:8px;align-items:center;background:#fff;border-radius:999px;padding:9px 14px;color:var(--terra2);font-weight:800;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
-h1{font-family:Georgia,serif;font-size:clamp(3rem,10vw,7rem);line-height:.86;margin:18px 0;color:var(--terra2)}
-.subtitle{font-size:1.1rem;line-height:1.7;max-width:680px;margin:0 auto;color:#4a3831}
+h1{font-family:Georgia,serif;font-size:clamp(3rem,10vw,7rem);line-height:.86;margin:18px 0;color:var(--terra2)}.subtitle{font-size:1.1rem;line-height:1.7;max-width:680px;margin:0 auto;color:#4a3831}
 .countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:24px auto 0;max-width:620px}.time{background:linear-gradient(#fff,#fff0e5);border-radius:24px;padding:16px 8px;border:1px solid rgba(198,106,67,.15)}.time strong{display:block;font-size:clamp(1.55rem,6vw,3rem);color:var(--terra)}.time span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.12em}
-.cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}button,.btn{border:0;border-radius:999px;padding:13px 17px;background:var(--terra);color:white;font-weight:850;cursor:pointer;text-decoration:none;box-shadow:0 12px 26px rgba(198,106,67,.25)}.secondary{background:#fff!important;color:var(--terra2)!important}
-.nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow:auto;padding:12px 0;margin:8px 0 16px;backdrop-filter:blur(12px)}.nav a{white-space:nowrap;text-decoration:none;color:var(--terra2);background:rgba(255,255,255,.75);padding:10px 13px;border-radius:999px;font-weight:800}
+button,.btn{border:0;border-radius:999px;padding:13px 17px;background:var(--terra);color:white;font-weight:850;cursor:pointer;text-decoration:none;box-shadow:0 12px 26px rgba(198,106,67,.25)}.secondary{background:#fff!important;color:var(--terra2)!important}
+.cta{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin-top:24px}.nav{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow:auto;padding:12px 0;margin:8px 0 16px;backdrop-filter:blur(12px)}.nav a{white-space:nowrap;text-decoration:none;color:var(--terra2);background:rgba(255,255,255,.75);padding:10px 13px;border-radius:999px;font-weight:800}
+.status{position:fixed;right:14px;bottom:14px;z-index:30;background:#fff;border-radius:999px;padding:10px 14px;box-shadow:0 10px 28px rgba(0,0,0,.14);color:var(--terra2);font-weight:800;font-size:.9rem}
 section{margin:18px 0}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}.card{grid-column:span 12;background:var(--card);border:1px solid rgba(255,255,255,.7);border-radius:32px;padding:22px;box-shadow:var(--shadow);backdrop-filter:blur(16px)}.half{grid-column:span 6}
 @media(max-width:820px){.half{grid-column:span 12}.countdown{grid-template-columns:repeat(2,1fr)}.hero{min-height:auto;padding-top:24px}}
 h2{font-family:Georgia,serif;font-size:2rem;color:var(--terra2);margin:0 0 8px}h3{margin:12px 0 8px;color:#49342c}p{line-height:1.65;color:#4f3b33}.love-letter{font-family:Georgia,serif;font-size:1.25rem;line-height:1.75;background:linear-gradient(135deg,#fff,rgba(245,185,170,.45));border-radius:26px;padding:22px}
@@ -28,6 +29,7 @@ input,textarea,select{width:100%;border:1px solid rgba(159,69,44,.2);border-radi
 </style>
 </head>
 <body>
+<div class="status" id="saveStatus">☁️ Verbinde...</div>
 <div class="app">
 <header class="hero"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="hero-card">
 <div class="tag">🍋 Rinoras Birthday Trip</div><h1>Palermo<br>for Rinora</h1>
@@ -52,20 +54,114 @@ input,textarea,select{width:100%;border:1px solid rgba(159,69,44,.2);border-radi
 <div id="day2" class="day"><h3>Tag 2 — Palermo entdecken</h3><input data-save="rating2" type="range" min="1" max="5"><br><br><textarea data-save="moment2" placeholder="Rinoras schönster Moment heute..."></textarea><br><br><textarea data-save="love2" placeholder="Was ich heute an dir geliebt habe..."></textarea></div>
 <div id="day3" class="day"><h3>Tag 3 — Lieblingsmomente sammeln</h3><input data-save="rating3" type="range" min="1" max="5"><br><br><textarea data-save="moment3" placeholder="Rinoras schönster Moment heute..."></textarea><br><br><textarea data-save="love3" placeholder="Was ich heute an dir geliebt habe..."></textarea></div>
 <div id="day4" class="day"><h3>Tag 4 — Noch einmal alles aufsaugen</h3><input data-save="rating4" type="range" min="1" max="5"><br><br><textarea data-save="moment4" placeholder="Rinoras schönster Moment heute..."></textarea><br><br><textarea data-save="love4" placeholder="Was ich heute an dir geliebt habe..."></textarea></div>
-<p class="mini">Alles, was ihr eintragt, wird automatisch auf diesem Handy/Browser gespeichert.</p></section>
+<p class="mini">Alles wird online in Supabase gespeichert und auf jedem Gerät mit demselben Link geladen.</p></section>
 
-<section id="fotos" class="card"><h2>📸 Unsere Polaroid-Momente</h2><p>Ladet hier eure Lieblingsfotos hoch. Sie bleiben lokal im Browser gespeichert.</p><div class="polaroids"><div class="photo"><div class="preview" id="prev1">Foto 1<br>🍋</div><br><input type="file" accept="image/*" onchange="loadPhoto(event,'prev1','photo1')"></div><div class="photo"><div class="preview" id="prev2">Foto 2<br>🌊</div><br><input type="file" accept="image/*" onchange="loadPhoto(event,'prev2','photo2')"></div><div class="photo"><div class="preview" id="prev3">Foto 3<br>❤️</div><br><input type="file" accept="image/*" onchange="loadPhoto(event,'prev3','photo3')"></div></div></section>
+<section id="fotos" class="card"><h2>📸 Unsere Polaroid-Momente</h2><p>Ladet hier eure Lieblingsfotos hoch. Kleine Fotos werden online gespeichert.</p><div class="polaroids"><div class="photo"><div class="preview" id="prev1">Foto 1<br>🍋</div><br><input type="file" accept="image/*" onchange="loadPhoto(event,'prev1','photo1')"></div><div class="photo"><div class="preview" id="prev2">Foto 2<br>🌊</div><br><input type="file" accept="image/*" onchange="loadPhoto(event,'prev2','photo2')"></div><div class="photo"><div class="preview" id="prev3">Foto 3<br>❤️</div><br><input type="file" accept="image/*" onchange="loadPhoto(event,'prev3','photo3')"></div></div></section>
 
 <section id="top3" class="grid"><div class="card half"><h2>🏆 Unsere Top 3</h2><input data-save="top1" placeholder="1. Unser schönster Moment..."><br><br><input data-save="top2" placeholder="2. Ein Moment, den wir nie vergessen..."><br><br><input data-save="top3" placeholder="3. Rinoras Lieblingsmoment..."></div><div class="card half"><h2>🎉 Happy Birthday</h2><p class="quote">Rinora, ich hoffe, Palermo fühlt sich für dich an wie Sonne auf der Haut und Liebe im Herzen.</p><button onclick="confetti()">Noch mehr Zauber ✨</button></div></section>
 <div class="footer">Made with love for Rinora · Palermo 2026 🍋❤️</div></div>
+
 <script>
+const SUPABASE_URL = "https://dmxrzbjescwfjfgqlroe.supabase.co";
+const SUPABASE_KEY = "sb_publishable_kqoOvUM5HmWoCoWRnWSNWQ_p7nzA6La";
+const TRIP_ID = "rinora-palermo-2026";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+let appData = {};
+let saveTimer = null;
+const statusEl = document.getElementById("saveStatus");
+
+function setStatus(text){ statusEl.textContent = text; }
+
 const tripDate=new Date("2026-07-11T06:00:00+02:00");
 function updateCountdown(){let diff=tripDate-new Date();if(diff<0)diff=0;days.textContent=Math.floor(diff/86400000);hours.textContent=Math.floor((diff%86400000)/3600000);minutes.textContent=Math.floor((diff%3600000)/60000);seconds.textContent=Math.floor((diff%60000)/1000)}
 updateCountdown();setInterval(updateCountdown,1000);
+
 function showDay(n,btn){document.querySelectorAll('.day').forEach(x=>x.classList.remove('active'));document.getElementById('day'+n).classList.add('active');document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));btn.classList.add('active')}
-document.querySelectorAll('[data-save]').forEach(el=>{const key='rinora-palermo-'+el.dataset.save;if(el.type==='checkbox')el.checked=localStorage.getItem(key)==='true';else if(localStorage.getItem(key)!==null)el.value=localStorage.getItem(key);el.addEventListener('input',()=>localStorage.setItem(key,el.type==='checkbox'?el.checked:el.value));el.addEventListener('change',()=>localStorage.setItem(key,el.type==='checkbox'?el.checked:el.value))});
-function loadPhoto(event,previewId,storageKey){const file=event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=e=>{const data=e.target.result;localStorage.setItem('rinora-palermo-'+storageKey,data);document.getElementById(previewId).innerHTML='<img src="'+data+'" alt="Palermo Foto">'};reader.readAsDataURL(file)}
-['photo1','photo2','photo3'].forEach((k,i)=>{const data=localStorage.getItem('rinora-palermo-'+k);if(data)document.getElementById('prev'+(i+1)).innerHTML='<img src="'+data+'" alt="Palermo Foto">'});
+
+function readFormIntoData(){
+  document.querySelectorAll('[data-save]').forEach(el=>{
+    const key = el.dataset.save;
+    appData[key] = el.type === 'checkbox' ? el.checked : el.value;
+  });
+}
+
+function applyDataToForm(){
+  document.querySelectorAll('[data-save]').forEach(el=>{
+    const key = el.dataset.save;
+    if(appData[key] === undefined) return;
+    if(el.type === 'checkbox') el.checked = !!appData[key];
+    else el.value = appData[key];
+  });
+  ['photo1','photo2','photo3'].forEach((k,i)=>{
+    if(appData[k]) document.getElementById('prev'+(i+1)).innerHTML='<img src="'+appData[k]+'" alt="Palermo Foto">';
+  });
+}
+
+async function loadFromSupabase(){
+  setStatus("☁️ Lade...");
+  const { data, error } = await db.from("trip_diary").select("data").eq("trip_id", TRIP_ID).maybeSingle();
+  if(error) {
+    console.error(error);
+    setStatus("⚠️ Tabelle fehlt?");
+    return;
+  }
+  appData = data?.data || {};
+  applyDataToForm();
+  setStatus("✅ Geladen");
+}
+
+async function saveToSupabase(){
+  readFormIntoData();
+  setStatus("☁️ Speichere...");
+  const { error } = await db.from("trip_diary").upsert({
+    trip_id: TRIP_ID,
+    data: appData,
+    updated_at: new Date().toISOString()
+  }, { onConflict: "trip_id" });
+  if(error) {
+    console.error(error);
+    setStatus("⚠️ Nicht gespeichert");
+  } else {
+    setStatus("✅ Gespeichert");
+  }
+}
+
+function queueSave(){
+  setStatus("✍️ Änderungen...");
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(saveToSupabase, 700);
+}
+
+document.querySelectorAll('[data-save]').forEach(el=>{
+  el.addEventListener('input', queueSave);
+  el.addEventListener('change', queueSave);
+});
+
+function loadPhoto(event,previewId,storageKey){
+  const file=event.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    const img = new Image();
+    img.onload = () => {
+      const canvas = document.createElement("canvas");
+      const max = 900;
+      let w = img.width, h = img.height;
+      if(w > h && w > max) { h = Math.round(h * max / w); w = max; }
+      if(h >= w && h > max) { w = Math.round(w * max / h); h = max; }
+      canvas.width = w; canvas.height = h;
+      canvas.getContext("2d").drawImage(img,0,0,w,h);
+      const data = canvas.toDataURL("image/jpeg",0.72);
+      appData[storageKey]=data;
+      document.getElementById(previewId).innerHTML='<img src="'+data+'" alt="Palermo Foto">';
+      saveToSupabase();
+    };
+    img.src = e.target.result;
+  };
+  reader.readAsDataURL(file);
+}
+
 function confetti(){const emojis=["❤️","🍋","✨","🌸","🇮🇹","🥰","🍝","🌊"];for(let i=0;i<70;i++){const s=document.createElement("span");s.textContent=emojis[Math.floor(Math.random()*emojis.length)];s.style.position="fixed";s.style.left=Math.random()*100+"vw";s.style.top="-35px";s.style.fontSize=(18+Math.random()*28)+"px";s.style.zIndex=9999;s.style.pointerEvents="none";s.style.transition="transform 3s ease, opacity 3s ease";document.body.appendChild(s);setTimeout(()=>{s.style.transform=`translateY(${110+Math.random()*18}vh) rotate(${Math.random()*520}deg)`;s.style.opacity=0},20);setTimeout(()=>s.remove(),3200)}}
+
+loadFromSupabase();
 </script>
 </body></html>
